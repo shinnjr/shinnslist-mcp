@@ -4,13 +4,18 @@ Official remote Model Context Protocol (MCP) server for **[shinnslist.](https://
 
 ## Live Coverage
 
-- **142,955,247** canonical US parcels across **2,897** live counties (50 states + DC)
+- **142,955,247** canonical US parcels (127,191,434 ML-scored) across **2,897** live counties (50 states + DC; 2,961 civic-live counties)
 - **48,141,107** vacant land parcels (31,335,204 buildable candidates)
-- **208,096** abandoned and dissolved-LLC parcels
+- **208,028** open dead-trail records (11,502 confirmed dissolved-entity + 191,010 estate/trust + private)
+- **601,801** zoning-repricing lag parcels across **310** counties (483 Tier 1 confirmed dockets)
+- **235,360** rent-tracked buildings across **24,561** cities (420 global rent-ordinance cities)
+- **112,060,222** outdoor basecamp properties
 - **11,025,451** assumable FHA/VA/USDA mortgages (5,813,782 sub-4% rate loans)
 - **6,032,751** waterfront parcels across **24,664** US islands
 - **3,142** US counties enriched with Census BPS, HUD SAFMR, FEMA NRI hazard risk, USACE dams, and civic zoning signals
 - **Open CC-BY 4.0 Data Center:** https://shinnslist.com/data-center
+- **Public Open-Data GitHub Mirror (9 CSVs):** https://github.com/shinnjr/shinnslist-open-data
+- **Free Learning Hub (8 Lessons):** https://shinnslist.com/learn
 
 ## Quick Install
 
@@ -82,7 +87,7 @@ curl -sS -X POST https://shinnslist.com/mcp \
 |---|---|
 | `screen_land` | Sub-second 8-pillar reverse land screener across live US counties |
 | `get_parcel_proforma` | Development pro-forma, 8-pillar scorecard, and residual land offer |
-| `list_data_packs` | Live catalog of proof wedges ($200/$300) and off-market segments |
+| `list_data_packs` | Live catalog of proof wedges ($49 County Preview Drop / $99 Property Packet) and off-market segments |
 | `preview_lead_list` | Query live masked preview rows from curated off-market segments |
 | `get_county_coverage` | Live state and county parcel, vacant land, and zoning coverage |
 | `compare_markets` | Side-by-side county and state supply and land benchmark comparison |
@@ -103,4 +108,4 @@ curl -sS -X POST https://shinnslist.com/mcp \
 - **Free Anonymized Preview (No API Key):** 20 tool calls/min per IP, up to 5 preview rows, block-masked street addresses, masked private owners, 2-decimal coordinates, and zero personal phone numbers.
 - **Acquisition Desk (`Bearer slk_...`, $1,500/mo):** 300 RPM with direct-mail owner records (`CALL_LIST_GATE=on`).
 - **Institutional Feed (`Bearer slk_...`, $4,000/mo):** 600 RPM with full direct-mail intelligence (`CALL_LIST_GATE=on`).
-- **Open Aggregate Benchmarks:** Free CC-BY 4.0 CSV downloads at https://shinnslist.com/data-center.
+- **Open Aggregate Benchmarks:** Free CC-BY 4.0 CSV downloads at https://shinnslist.com/data-center and https://github.com/shinnjr/shinnslist-open-data.
