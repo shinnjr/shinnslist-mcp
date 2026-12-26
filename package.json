@@ -1,0 +1,26 @@
+{
+  "name": "@shinnslist/mcp-server",
+  "version": "2.0.0",
+  "description": "Remote MCP gateway metadata and client configuration pack for shinnslist.com (20 live US real estate intelligence tools).",
+  "homepage": "https://shinnslist.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shinnjr/shinnslist-mcp.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "real-estate",
+    "parcels",
+    "zoning",
+    "assumable-mortgages",
+    "rent-caps",
+    "waterfront",
+    "shinnslist"
+  ],
+  "mcp": {
+    "transport": "streamable-http",
+    "url": "https://shinnslist.com/mcp"
+  }
+}

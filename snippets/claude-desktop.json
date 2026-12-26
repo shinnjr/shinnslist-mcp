@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "shinnslist": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://shinnslist.com/mcp"
+      ]
+    }
+  }
+}

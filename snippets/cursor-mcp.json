@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "shinnslist": {
+      "url": "https://shinnslist.com/mcp",
+      "headers": {
+        "Accept": "application/json"
+      }
+    }
+  }
+}

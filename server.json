@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.shinnslist/shinnslist-mcp",
+  "title": "shinnslist. US Real Estate Intelligence MCP",
+  "description": "20 live US real estate MCP tools: 142.9M parcels, vacant land, zoning, rent caps, and distress.",
+  "version": "2.0.0",
+  "websiteUrl": "https://shinnslist.com/mcp",
+  "repository": {
+    "url": "https://github.com/shinnjr/shinnslist-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://shinnslist.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer slk_... API key for Acquisition Desk (300 RPM) or Institutional Feed (600 RPM). Omit for free anonymized preview (20 RPM).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
