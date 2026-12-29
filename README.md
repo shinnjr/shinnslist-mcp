@@ -1,20 +1,26 @@
 # shinnslist. MCP Server (`https://shinnslist.com/mcp`)
 
+[![shinnslist. MCP connector](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp)
+
 Official remote Model Context Protocol (MCP) server for **[shinnslist.](https://shinnslist.com)**, exposing 20 live US real estate, vacant land feasibility, zoning repricing, assumable mortgage, ShinnRent, waterfront/private island, county distress, and 27-desk off-market intelligence tools over Streamable HTTP JSON-RPC 2.0.
+
+Browse the live connector listing and test tools online via [Glama MCP Connector](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp) and [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Live Coverage
 
-- **142,955,247** canonical US parcels (127,191,434 ML-scored) across **2,897** live counties (50 states + DC; 2,961 civic-live counties)
+- **142,955,247** canonical US parcels (127,191,434 ML-scored) across **2,904** live counties (50 states + DC; 2,961 civic-live counties)
 - **48,141,107** vacant land parcels (31,335,204 buildable candidates)
-- **208,028** open dead-trail records (11,502 confirmed dissolved-entity + 191,010 estate/trust + private)
+- **317,291** open dead-trail records (11,577 confirmed dissolved-entity + 300,105 estate/trust + private)
 - **601,801** zoning-repricing lag parcels across **310** counties (483 Tier 1 confirmed dockets)
-- **235,360** rent-tracked buildings across **24,561** cities (420 global rent-ordinance cities)
+- **259,962** rent-tracked buildings across **24,561** cities (420 global rent-ordinance cities)
 - **112,060,222** outdoor basecamp properties
+- **616** unified off-market & niche property maps: https://shinnslist.com/find
+- **189** verified scale & data stats (Brag Book): https://shinnslist.com/stats
 - **11,025,451** assumable FHA/VA/USDA mortgages (5,813,782 sub-4% rate loans)
 - **6,032,751** waterfront parcels across **24,664** US islands
 - **3,142** US counties enriched with Census BPS, HUD SAFMR, FEMA NRI hazard risk, USACE dams, and civic zoning signals
 - **Open CC-BY 4.0 Data Center:** https://shinnslist.com/data-center
-- **Public Open-Data GitHub Mirror (9 CSVs):** https://github.com/shinnjr/shinnslist-open-data
+- **Public Open-Data GitHub Mirror (9 core county CSVs + 25 themed niche packs):** https://github.com/shinnjr/shinnslist-open-data
 - **Free Learning Hub (8 Lessons):** https://shinnslist.com/learn
 
 ## Quick Install
