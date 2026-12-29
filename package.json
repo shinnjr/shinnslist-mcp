@@ -1,13 +1,21 @@
 {
-  "name": "@shinnslist/mcp-server",
-  "version": "2.0.0",
-  "description": "Remote MCP gateway metadata and client configuration pack for shinnslist.com (20 live US real estate intelligence tools).",
+  "name": "@shinnslist/mcp",
+  "mcpName": "com.shinnslist/shinnslist-mcp",
+  "version": "2.1.0",
+  "description": "Zero-dependency stdio & Streamable HTTP MCP bridge for shinnslist.com (22 live US real estate tools across 142.9M parcels and 616 niche maps).",
+  "type": "module",
+  "license": "MIT",
   "homepage": "https://shinnslist.com/mcp",
   "repository": {
     "type": "git",
     "url": "https://github.com/shinnjr/shinnslist-mcp.git"
   },
-  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/shinnjr/shinnslist-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -17,8 +25,35 @@
     "assumable-mortgages",
     "rent-caps",
     "waterfront",
+    "rockhounding",
+    "ai-agents",
+    "claude-code",
+    "cursor",
     "shinnslist"
   ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "main": "./src/server.mjs",
+  "exports": {
+    ".": "./src/server.mjs"
+  },
+  "bin": {
+    "shinnslist-mcp": "./bin/shinnslist-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "glama.json",
+    "smithery.yaml"
+  ],
+  "scripts": {
+    "start": "node ./bin/shinnslist-mcp.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
   "mcp": {
     "transport": "streamable-http",
     "url": "https://shinnslist.com/mcp"

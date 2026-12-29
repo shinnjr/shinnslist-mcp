@@ -1,0 +1,31 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      SHINNSLIST_API_KEY:
+        type: string
+        description: "Optional Bearer slk_... key for Acquisition Desk (300 RPM) or Institutional Feed (600 RPM). Leave blank for free zero-PII preview (20 RPM)."
+      SHINNSLIST_MCP_PROFILE:
+        type: string
+        description: "Optional profile filter (e.g. finder for 8 read-only tools)."
+      SHINNSLIST_BASE_URL:
+        type: string
+        default: "https://shinnslist.com"
+        description: "Optional API origin override."
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["bin/shinnslist-mcp.mjs"],
+      env: {
+        ...(config.SHINNSLIST_API_KEY ? { SHINNSLIST_API_KEY: config.SHINNSLIST_API_KEY } : {}),
+        ...(config.SHINNSLIST_MCP_PROFILE ? { SHINNSLIST_MCP_PROFILE: config.SHINNSLIST_MCP_PROFILE } : {}),
+        ...(config.SHINNSLIST_BASE_URL ? { SHINNSLIST_BASE_URL: config.SHINNSLIST_BASE_URL } : {}),
+      },
+    })
+  exampleConfig:
+    SHINNSLIST_API_KEY: ""
+    SHINNSLIST_MCP_PROFILE: ""
+    SHINNSLIST_BASE_URL: "https://shinnslist.com"

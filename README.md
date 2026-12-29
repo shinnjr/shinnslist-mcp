@@ -2,72 +2,75 @@
 
 [![shinnslist. MCP connector](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp)
 
-Official remote Model Context Protocol (MCP) server for **[shinnslist.](https://shinnslist.com)**, exposing 20 live US real estate, vacant land feasibility, zoning repricing, assumable mortgage, ShinnRent, waterfront/private island, county distress, and 27-desk off-market intelligence tools over Streamable HTTP JSON-RPC 2.0.
+Official MCP server and zero-dependency Node (`npx`) + Python (`uvx`) stdio-to-HTTP bridge for **[shinnslist.](https://shinnslist.com)**, exposing **22 live US real estate intelligence tools** across **142.9M parcels**, **2,904 US counties**, and **616 niche property maps** (gem/mineral deposits, Gold Medal fly fishing, walk-to-crag climbing, hot springs, decommissioned churches, airstrips, abandoned/dead-trail parcels, rent caps, zoning lag, and assumable mortgages).
 
-Browse the live connector listing and test tools online via [Glama MCP Connector](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp) and [MCP Inspector](https://glama.ai/mcp/inspector).
+Browse the live listing and test tools online via [Glama MCP Connector](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp) and [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Live Coverage
 
 - **142,955,247** canonical US parcels (127,191,434 ML-scored) across **2,904** live counties (50 states + DC; 2,961 civic-live counties)
+- **616** unified off-market & niche property maps: https://shinnslist.com/find
 - **48,141,107** vacant land parcels (31,335,204 buildable candidates)
 - **317,291** open dead-trail records (11,577 confirmed dissolved-entity + 300,105 estate/trust + private)
 - **601,801** zoning-repricing lag parcels across **310** counties (483 Tier 1 confirmed dockets)
 - **259,962** rent-tracked buildings across **24,561** cities (420 global rent-ordinance cities)
 - **112,060,222** outdoor basecamp properties
-- **616** unified off-market & niche property maps: https://shinnslist.com/find
 - **189** verified scale & data stats (Brag Book): https://shinnslist.com/stats
-- **11,025,451** assumable FHA/VA/USDA mortgages (5,813,782 sub-4% rate loans)
-- **6,032,751** waterfront parcels across **24,664** US islands
-- **3,142** US counties enriched with Census BPS, HUD SAFMR, FEMA NRI hazard risk, USACE dams, and civic zoning signals
-- **Open CC-BY 4.0 Data Center:** https://shinnslist.com/data-center
-- **Public Open-Data GitHub Mirror (9 core county CSVs + 25 themed niche packs):** https://github.com/shinnjr/shinnslist-open-data
-- **Free Learning Hub (8 Lessons):** https://shinnslist.com/learn
+- **Open CC-BY 4.0 Data Packs (9 core county CSVs + 25 niche packs):** https://github.com/shinnjr/shinnslist-open-data
+- **Agent Skills (`skills.sh`):** https://github.com/shinnjr/real-estate-agent-skills
 
 ## Quick Install
 
-### Claude Code (CLI)
+### Option 1: Hosted Streamable HTTP (Zero Install)
 
 ```bash
 claude mcp add --transport http shinnslist https://shinnslist.com/mcp
 ```
 
-### Claude Desktop (`claude_desktop_config.json`)
+For the 8-tool read-only discovery profile:
+
+```bash
+claude mcp add --transport http shinnslist "https://shinnslist.com/mcp?profile=finder"
+```
+
+### Option 2: Zero-Dependency `npx` Bridge (Node >= 20)
 
 ```json
 {
   "mcpServers": {
     "shinnslist": {
       "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://shinnslist.com/mcp"
-      ]
+      "args": ["-y", "github:shinnjr/shinnslist-mcp"]
     }
   }
 }
 ```
 
-### Cursor (`.cursor/mcp.json`)
+### Option 3: Zero-Dependency Python Bridge (Python >= 3.10)
+
+```bash
+pip install "git+https://github.com/shinnjr/shinnslist-mcp.git"
+shinnslist-mcp
+```
+
+### Option 4: Cursor (`.cursor/mcp.json`)
 
 ```json
 {
   "mcpServers": {
     "shinnslist": {
       "url": "https://shinnslist.com/mcp",
-      "headers": {
-        "Accept": "application/json"
-      }
+      "headers": { "Accept": "application/json" }
     }
   }
 }
 ```
 
-### ChatGPT / OpenAI MCP Connector
+### Option 5: Agent Skills (`skills.sh`)
 
-- **Server URL:** `https://shinnslist.com/mcp`
-- **Transport:** Streamable HTTP (JSON-RPC 2.0)
-- **Auth:** Optional `Authorization: Bearer slk_...` header (omit for Free Anonymized Preview)
+```bash
+npx skills add shinnjr/real-estate-agent-skills
+```
 
 ### Quick `curl` Smoke Test
 
@@ -77,12 +80,14 @@ curl -sS -X POST https://shinnslist.com/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```
 
-## Available Tools (20 Live Tools)
+## Available Tools (22 Live Tools)
 
-### Zero-PII Public Intelligence Tools (No Auth Needed)
+### Zero-PII Public Discovery & Niche Atlas Tools (No API Key Needed)
 
 | Tool | Description |
 |---|---|
+| `search_niche_atlas` | Search all 616 US off-market and niche property maps (gems, trout water, climbing crags, hot springs, churches, airstrips, abandoned, water rights, zoning lag) |
+| `get_niche_hotspots` | State and top-county breakdown for any niche slug, with live map URL, embed URL, CC-BY 4.0 CSV, and Markdown mirror |
 | `check_rent_cap` | Statutory rent-increase caps, exemption rules, notice windows, and tracked city rent series |
 | `get_county_distress_summary` | Zero-PII county rollup of reconciled parcels, vacant lots, code violations, tax/foreclosure distress, and FEMA/hazard baselines |
 | `check_parcel_zoning_and_hazards` | Zero-PII ADU and state zoning preemption rules, GridShock electric grid pressure, TapWall moratoriums, and county hazard signals |
@@ -93,7 +98,7 @@ curl -sS -X POST https://shinnslist.com/mcp \
 |---|---|
 | `screen_land` | Sub-second 8-pillar reverse land screener across live US counties |
 | `get_parcel_proforma` | Development pro-forma, 8-pillar scorecard, and residual land offer |
-| `list_data_packs` | Live catalog of proof wedges ($49 County Preview Drop / $99 Property Packet) and off-market segments |
+| `list_data_packs` | Live catalog of proof wedges ($200 DD Packet / $300 County Proof Drop) and off-market segments |
 | `preview_lead_list` | Query live masked preview rows from curated off-market segments |
 | `get_county_coverage` | Live state and county parcel, vacant land, and zoning coverage |
 | `compare_markets` | Side-by-side county and state supply and land benchmark comparison |
@@ -115,3 +120,7 @@ curl -sS -X POST https://shinnslist.com/mcp \
 - **Acquisition Desk (`Bearer slk_...`, $1,500/mo):** 300 RPM with direct-mail owner records (`CALL_LIST_GATE=on`).
 - **Institutional Feed (`Bearer slk_...`, $4,000/mo):** 600 RPM with full direct-mail intelligence (`CALL_LIST_GATE=on`).
 - **Open Aggregate Benchmarks:** Free CC-BY 4.0 CSV downloads at https://shinnslist.com/data-center and https://github.com/shinnjr/shinnslist-open-data.
+
+## License
+
+MIT (client bridge and configs in this repository). Underlying open aggregate summary datasets are CC-BY 4.0.
