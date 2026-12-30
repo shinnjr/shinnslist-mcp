@@ -1,8 +1,8 @@
 {
   "name": "@shinnslist/mcp",
   "mcpName": "com.shinnslist/shinnslist-mcp",
-  "version": "2.1.0",
-  "description": "Zero-dependency stdio & Streamable HTTP MCP bridge for shinnslist.com (22 live US real estate tools across 142.9M parcels and 616 niche maps).",
+  "version": "2.2.0",
+  "description": "Zero-dependency stdio & Streamable HTTP MCP bridge for shinnslist.com (28 live US real estate tools across 142.9M parcels and 616 niche maps).",
   "type": "module",
   "license": "MIT",
   "homepage": "https://shinnslist.com/mcp",

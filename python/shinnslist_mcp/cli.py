@@ -58,7 +58,7 @@ def forward_rpc(payload: object, url: str, api_key: str = "") -> object | None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="shinnslist-mcp",
-        description="Zero-dependency stdio MCP bridge for shinnslist.com (22 live US real estate tools).",
+        description="Zero-dependency stdio MCP bridge for shinnslist.com (28 live US real estate tools).",
     )
     parser.add_argument("--base-url", default=os.getenv("SHINNSLIST_BASE_URL", DEFAULT_BASE_URL))
     parser.add_argument("--api-key", default=os.getenv("SHINNSLIST_API_KEY", ""))

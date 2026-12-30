@@ -10,7 +10,7 @@ startCommand:
         description: "Optional Bearer slk_... key for Acquisition Desk (300 RPM) or Institutional Feed (600 RPM). Leave blank for free zero-PII preview (20 RPM)."
       SHINNSLIST_MCP_PROFILE:
         type: string
-        description: "Optional profile filter (e.g. finder for 8 read-only tools)."
+        description: "Optional profile filter (e.g. finder for 11 read-only finder tools)."
       SHINNSLIST_BASE_URL:
         type: string
         default: "https://shinnslist.com"

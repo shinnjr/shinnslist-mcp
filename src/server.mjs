@@ -2,7 +2,7 @@ export const DEFAULT_BASE_URL = "https://shinnslist.com";
 
 export const SERVER_INFO = Object.freeze({
   name: "shinnslist-mcp",
-  version: "2.1.0",
+  version: "2.2.0",
   title: "shinnslist. US Real Estate Intelligence MCP",
 });
 

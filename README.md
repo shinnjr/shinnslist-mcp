@@ -2,7 +2,7 @@
 
 [![shinnslist. MCP connector](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp)
 
-Official MCP server and zero-dependency Node (`npx`) + Python (`uvx`) stdio-to-HTTP bridge for **[shinnslist.](https://shinnslist.com)**, exposing **22 live US real estate intelligence tools** across **142.9M parcels**, **2,904 US counties**, and **616 niche property maps** (gem/mineral deposits, Gold Medal fly fishing, walk-to-crag climbing, hot springs, decommissioned churches, airstrips, abandoned/dead-trail parcels, rent caps, zoning lag, and assumable mortgages).
+Official MCP server and zero-dependency Node (`npx`) + Python (`uvx`) stdio-to-HTTP bridge for **[shinnslist.](https://shinnslist.com)**, exposing **28 live US real estate tools** across **142.9M parcels**, **2,904 US counties**, and **616 niche property maps** (gem/mineral deposits, Gold Medal fly fishing, walk-to-crag climbing, hot springs, decommissioned churches, airstrips, abandoned/dead-trail parcels, water rights, rent caps, zoning lag, and assumable mortgages).
 
 Browse the live listing and test tools online via [Glama MCP Connector](https://glama.ai/mcp/connectors/com.shinnslist/shinnslist-mcp) and [MCP Inspector](https://glama.ai/mcp/inspector).
 
@@ -27,7 +27,7 @@ Browse the live listing and test tools online via [Glama MCP Connector](https://
 claude mcp add --transport http shinnslist https://shinnslist.com/mcp
 ```
 
-For the 8-tool read-only discovery profile:
+For the 11 read-only finder tools profile:
 
 ```bash
 claude mcp add --transport http shinnslist "https://shinnslist.com/mcp?profile=finder"
@@ -80,9 +80,9 @@ curl -sS -X POST https://shinnslist.com/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```
 
-## Available Tools (22 Live Tools)
+## Available Tools (28 Live Tools)
 
-### Zero-PII Public Discovery & Niche Atlas Tools (No API Key Needed)
+### Zero-PII Public Discovery, Niche Atlas & Water Rights Tools (No API Key Needed)
 
 | Tool | Description |
 |---|---|
@@ -91,8 +91,11 @@ curl -sS -X POST https://shinnslist.com/mcp \
 | `check_rent_cap` | Statutory rent-increase caps, exemption rules, notice windows, and tracked city rent series |
 | `get_county_distress_summary` | Zero-PII county rollup of reconciled parcels, vacant lots, code violations, tax/foreclosure distress, and FEMA/hazard baselines |
 | `check_parcel_zoning_and_hazards` | Zero-PII ADU and state zoning preemption rules, GridShock electric grid pressure, TapWall moratoriums, and county hazard signals |
+| `get_water_rights_summary` | Nationwide zero-PII US water-rights and registered groundwater well coverage across all 50 states + DC |
+| `search_water_rights` | Search parcel-matched US water rights, withdrawal permits, and registered groundwater wells across all 50 states + DC (zero PII) |
+| `lookup_parcel_water_rights` | Look up verified state water-right decrees, withdrawal permits, and registered groundwater wells linked to a canonical US `parcel_key` (zero PII) |
 
-### Core Land, Distress & 27-Desk Intelligence Tools
+### Core Land, Distress, Rights, Builder & 27-Desk Intelligence Tools
 
 | Tool | Description |
 |---|---|
@@ -113,12 +116,15 @@ curl -sS -X POST https://shinnslist.com/mcp \
 | `lookup_assumable_loans` | FHA/VA/USDA sub-4% assumable mortgage inventory |
 | `lookup_rent_cap_building` | Desk #10 ShinnRent global rent-cap and building ticker |
 | `lookup_buy_box_mirror` | Repeat-buyer Buy-Box DNA search and parcel mirror |
+| `rights_search` | Search all 10 live US Rights verticals (water, mineral, air, conservation, solar/wind, telecom, timber, billboards, carbon/wetlands, grazing) |
+| `build_developer_search` | Search all 7 Land Developer and Builder workflows (rezoned/upzoned parcels, legal ADU houses, teardowns, storage yards/IOS) |
+| `weird_places_search` | Search all 8 live Weird and Odd Places categories (watermills, churches, camps, airstrips, brownfields, mining claims, zombie REOs, atypical relics) |
 
 ## Tiers & Privacy Guardrails
 
 - **Free Anonymized Preview (No API Key):** 20 tool calls/min per IP, up to 5 preview rows, block-masked street addresses, masked private owners, 2-decimal coordinates, and zero personal phone numbers.
-- **Acquisition Desk (`Bearer slk_...`, $1,500/mo):** 300 RPM with direct-mail owner records (`CALL_LIST_GATE=on`).
-- **Institutional Feed (`Bearer slk_...`, $4,000/mo):** 600 RPM with full direct-mail intelligence (`CALL_LIST_GATE=on`).
+- **Acquisition Desk (`Bearer slk_...`, $1,500/mo):** 300 RPM with direct-mail owner records only (no cold-call phone numbers).
+- **Institutional Feed (`Bearer slk_...`, $4,000/mo):** 600 RPM with full direct-mail intelligence only (no cold-call phone numbers).
 - **Open Aggregate Benchmarks:** Free CC-BY 4.0 CSV downloads at https://shinnslist.com/data-center and https://github.com/shinnjr/shinnslist-open-data.
 
 ## License
